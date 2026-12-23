@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy &apos;simple.xml&apos; to &apos;Dom4j&apos;" description="Copy &apos;simple.xml&apos; to &apos;Dom4j&apos;" destination1="student.xml" element1="simple.xml" flags="7" id="org.eclipse.ltk.core.refactoring.copy.resources" resources="1" stamp="1797995783904"/>
+</session>

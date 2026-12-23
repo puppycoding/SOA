@@ -1,0 +1,47 @@
+package th.ac.ku.eng.kps.cpe.lab1.model;
+
+import java.io.FileOutputStream;
+import org.dom4j.Document;
+import org.dom4j.DocumentHelper;
+import org.dom4j.Element;
+import org.dom4j.io.OutputFormat;
+import org.dom4j.io.XMLWriter;
+
+public class TestBookStore {
+	public static void main(String[] args) throws Exception {
+		BookStore b = new BookStore();
+		b.setIsbn("0123456001");
+		b.setTitle("Java For Dummies");
+		b.setAuthor("Tan Ah Teck");
+		b.setCategory("Programming");
+		b.setYear(2009);
+		b.setEdition((byte) 7);
+		b.setPrice(19.99);
+
+		Document doc = DocumentHelper.createDocument();
+		doc.setXMLEncoding("UTF-8");
+		doc.addComment(" bookstore.xml ");
+
+		Element root = doc.addElement("bookstore");
+		Element book = root.addElement("book");
+		book.addAttribute("ISBN", b.getIsbn());
+
+		book.addElement("title").addText(b.getTitle());
+		book.addElement("author").addText(b.getAuthor());
+		book.addElement("category").addText(b.getCategory());
+		book.addElement("year").addText(String.valueOf(b.getYear()));
+		book.addElement("edition").addText(String.valueOf(b.getEdition()));
+		book.addElement("price").addText(String.valueOf(b.getPrice()));
+
+		OutputFormat format = OutputFormat.createPrettyPrint();
+		format.setEncoding("UTF-8");
+
+		try (FileOutputStream fos = new FileOutputStream("bookstore.xml")) {
+			XMLWriter writer = new XMLWriter(fos, format);
+			writer.write(doc);
+			writer.close();
+		}
+
+		System.out.println("Created bookstore.xml");
+	}
+}
